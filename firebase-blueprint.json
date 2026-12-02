@@ -1,0 +1,353 @@
+{
+  "entities": {
+    "HeroSlide": {
+      "title": "HeroSlide",
+      "description": "Homepage hero slider banner item",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 140 },
+        "subtitle": { "type": "string", "maxLength": 360 },
+        "eyebrow": { "type": "string", "maxLength": 80 },
+        "ctaLabel": { "type": "string", "maxLength": 60 },
+        "ctaLink": { "type": "string", "maxLength": 200 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "ctaLabel", "ctaLink", "imageUrl", "order", "published"]
+    },
+    "CmsPage": {
+      "title": "CmsPage",
+      "description": "Rich-text corporate and technical inner page content",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 80, "pattern": "^[a-z0-9-]+$" },
+        "section": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "maxLength": 140 },
+        "subtitle": { "type": "string", "maxLength": 360 },
+        "heroImageUrl": { "type": "string", "maxLength": 1000 },
+        "bodyHtml": { "type": "string", "maxLength": 40000 },
+        "highlights": { "type": "array" },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 240 },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "section", "title", "bodyHtml", "published"]
+    },
+    "ProductCategory": {
+      "title": "ProductCategory",
+      "description": "Product division or nested subcategory",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "slug": { "type": "string", "maxLength": 80, "pattern": "^[a-z0-9-]+$" },
+        "parentId": { "type": "string", "maxLength": 128 },
+        "description": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" }
+      },
+      "required": ["name", "slug", "order", "published"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Manufactured product with gallery, specifications, and brochure",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 140 },
+        "slug": { "type": "string", "maxLength": 100, "pattern": "^[a-z0-9-]+$" },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "sku": { "type": "string", "maxLength": 60 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "description": { "type": "string", "maxLength": 15000 },
+        "gallery": { "type": "array" },
+        "specs": { "type": "array" },
+        "applications": { "type": "array" },
+        "brochureUrl": { "type": "string", "maxLength": 1000 },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 240 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "slug", "categoryId", "summary", "description", "gallery", "specs", "featured", "published"]
+    },
+    "Milestone": {
+      "title": "Milestone",
+      "description": "Historical company milestone for timeline display",
+      "type": "object",
+      "properties": {
+        "year": { "type": "string", "maxLength": 12 },
+        "title": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 800 },
+        "metric": { "type": "string", "maxLength": 80 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" }
+      },
+      "required": ["year", "title", "description", "order", "published"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Executive leadership and engineering team profile",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "maxLength": 120 },
+        "department": { "type": "string", "maxLength": 80 },
+        "bio": { "type": "string", "maxLength": 1000 },
+        "experience": { "type": "string", "maxLength": 60 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" }
+      },
+      "required": ["name", "role", "department", "bio", "order", "published"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Industrial customer and partner brand entry",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "sector": { "type": "string", "maxLength": 80 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "website": { "type": "string", "maxLength": 300 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" }
+      },
+      "required": ["name", "sector", "order", "published"]
+    },
+    "NetworkLocation": {
+      "title": "NetworkLocation",
+      "description": "Regional sales office, plant, or export distributor location",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "type": { "type": "string", "enum": ["Manufacturing Plant", "Regional Office", "Export Hub", "Service Center"] },
+        "region": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "country": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 400 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 120 },
+        "published": { "type": "boolean" }
+      },
+      "required": ["name", "type", "region", "city", "country", "address", "published"]
+    },
+    "NewsArticle": {
+      "title": "NewsArticle",
+      "description": "Corporate press release or industry news article",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 180 },
+        "slug": { "type": "string", "maxLength": 120, "pattern": "^[a-z0-9-]+$" },
+        "category": { "type": "string", "maxLength": 60 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "content": { "type": "string", "maxLength": 20000 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "publishedDate": { "type": "string", "maxLength": 32 },
+        "published": { "type": "boolean" }
+      },
+      "required": ["title", "slug", "category", "summary", "content", "publishedDate", "published"]
+    },
+    "Award": {
+      "title": "Award",
+      "description": "ISO certification, industry recognition, or quality award",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "issuer": { "type": "string", "maxLength": 120 },
+        "year": { "type": "string", "maxLength": 12 },
+        "category": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 600 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "published": { "type": "boolean" }
+      },
+      "required": ["title", "issuer", "year", "description", "published"]
+    },
+    "DownloadItem": {
+      "title": "DownloadItem",
+      "description": "Technical brochure, CAD sheet, or compliance document",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 400 },
+        "fileUrl": { "type": "string", "maxLength": 1000 },
+        "fileSize": { "type": "string", "maxLength": 40 },
+        "fileType": { "type": "string", "maxLength": 24 },
+        "requiresAuth": { "type": "boolean" },
+        "published": { "type": "boolean" }
+      },
+      "required": ["title", "category", "fileUrl", "fileSize", "fileType", "requiresAuth", "published"]
+    },
+    "JobOpening": {
+      "title": "JobOpening",
+      "description": "Career job posting",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 140 },
+        "department": { "type": "string", "maxLength": 80 },
+        "location": { "type": "string", "maxLength": 100 },
+        "employmentType": { "type": "string", "enum": ["Full-time", "Contract", "Internship"] },
+        "experience": { "type": "string", "maxLength": 60 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "requirements": { "type": "array" },
+        "published": { "type": "boolean" },
+        "postedDate": { "type": "string", "maxLength": 32 }
+      },
+      "required": ["title", "department", "location", "employmentType", "experience", "summary", "published"]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "Candidate job application with resume file link",
+      "type": "object",
+      "properties": {
+        "jobId": { "type": "string", "maxLength": 128 },
+        "jobTitle": { "type": "string", "maxLength": 140 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "experienceYears": { "type": "string", "maxLength": 40 },
+        "coverLetter": { "type": "string", "maxLength": 3000 },
+        "resumeUrl": { "type": "string", "maxLength": 1000 },
+        "resumeFileName": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["received", "shortlisted", "interview", "rejected", "hired"] },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["jobId", "jobTitle", "fullName", "email", "phone", "resumeUrl", "status"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Customer product or general corporate enquiry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "company": { "type": "string", "maxLength": 140 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "maxLength": 180 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productTitle": { "type": "string", "maxLength": 140 },
+        "message": { "type": "string", "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["new", "in_review", "quoted", "closed"] },
+        "notes": { "type": "string", "maxLength": 3000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "monthKey": { "type": "string", "maxLength": 10 }
+      },
+      "required": ["fullName", "email", "phone", "subject", "message", "status", "monthKey"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account profile and RBAC role",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "company": { "type": "string", "maxLength": 140 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "role": { "type": "string", "enum": ["admin", "editor", "user"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global corporate branding, contact details, map coordinates, and social links",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "maxLength": 120 },
+        "legalName": { "type": "string", "maxLength": 160 },
+        "tagline": { "type": "string", "maxLength": 240 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "phone": { "type": "string", "maxLength": 60 },
+        "salesEmail": { "type": "string", "maxLength": 140 },
+        "supportEmail": { "type": "string", "maxLength": 140 },
+        "hqAddress": { "type": "string", "maxLength": 400 },
+        "plantAddress": { "type": "string", "maxLength": 400 },
+        "mapLat": { "type": "number" },
+        "mapLng": { "type": "number" },
+        "workingHours": { "type": "string", "maxLength": 120 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "youtubeUrl": { "type": "string", "maxLength": 300 },
+        "xUrl": { "type": "string", "maxLength": 300 },
+        "stats": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyName", "legalName", "phone", "salesEmail", "hqAddress", "mapLat", "mapLng"]
+    }
+  },
+  "firestore": {
+    "/heroSlides/{slideId}": {
+      "schema": { "$ref": "#/entities/HeroSlide" },
+      "description": "Homepage hero slider items"
+    },
+    "/pages/{pageId}": {
+      "schema": { "$ref": "#/entities/CmsPage" },
+      "description": "Corporate and operations rich-text pages"
+    },
+    "/productCategories/{categoryId}": {
+      "schema": { "$ref": "#/entities/ProductCategory" },
+      "description": "Nested product categories"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Product catalog entries"
+    },
+    "/milestones/{milestoneId}": {
+      "schema": { "$ref": "#/entities/Milestone" },
+      "description": "Corporate milestones timeline"
+    },
+    "/teamMembers/{memberId}": {
+      "schema": { "$ref": "#/entities/TeamMember" },
+      "description": "Leadership and engineering team"
+    },
+    "/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/Client" },
+      "description": "Client logo carousel entries"
+    },
+    "/networkLocations/{locationId}": {
+      "schema": { "$ref": "#/entities/NetworkLocation" },
+      "description": "Domestic and global network offices"
+    },
+    "/news/{newsId}": {
+      "schema": { "$ref": "#/entities/NewsArticle" },
+      "description": "Corporate news and press releases"
+    },
+    "/awards/{awardId}": {
+      "schema": { "$ref": "#/entities/Award" },
+      "description": "Certifications and awards"
+    },
+    "/downloads/{downloadId}": {
+      "schema": { "$ref": "#/entities/DownloadItem" },
+      "description": "Public and login-gated technical downloads"
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/JobOpening" },
+      "description": "Active job openings"
+    },
+    "/jobApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Submitted job applications"
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Customer and product enquiries"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles and RBAC roles"
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Global site settings singleton"
+    }
+  }
+}

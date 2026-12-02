@@ -1,0 +1,43 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isStaff() {
+      return isSignedIn() && (
+        request.auth.token.email == 'vidyasharma121@gmail.com' ||
+        firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role in ['admin', 'editor']
+      );
+    }
+
+    function isValidImage() {
+      return request.resource.size <= 5 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/(jpeg|png|webp|svg\\+xml)');
+    }
+
+    function isValidDocument() {
+      return request.resource.size <= 10 * 1024 * 1024 &&
+        request.resource.contentType.matches('(application/pdf|application/msword|application/vnd\\.openxmlformats-officedocument\\.wordprocessingml\\.document)');
+    }
+
+    // Public CMS media (hero images, products, team, news, awards, logos, public brochures)
+    match /public/{allPaths=**} {
+      allow read: if true;
+      allow write: if isStaff() && (isValidImage() || isValidDocument());
+    }
+
+    // Protected downloads (require authenticated user to download, staff to upload)
+    match /protected/{allPaths=**} {
+      allow read: if request.auth != null;
+      allow write: if isStaff() && isValidDocument();
+    }
+
+    // Career resume uploads (anyone can upload a valid PDF/DOC <= 10MB; only staff can read)
+    match /resumes/{fileName} {
+      allow create: if isValidDocument();
+      allow read, delete: if isStaff();
+    }
+  }
+}
