@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { AlertCircle, CheckCircle2, KeyRound, LogIn, Mail, UserPlus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useSiteData } from '../context/SiteDataContext';
+import { DEFAULT_LOGO_URL } from '../data/seedData';
 import { SeoHead } from '../components/common/SeoHead';
 
 type AuthMode = 'login' | 'register' | 'forgot';
@@ -29,6 +31,7 @@ function formatAuthError(err: unknown): string {
 export const LoginPage: React.FC = () => {
   const { user, isStaff, signInWithGoogle, signInWithEmail, registerWithEmail, resetPassword } =
     useAuth();
+  const { settings } = useSiteData();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const redirect = searchParams.get('redirect');
@@ -98,6 +101,14 @@ export const LoginPage: React.FC = () => {
 
       <div className="w-full max-w-md bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
         <div className="bg-[#0B2A4A] px-7 py-6 text-white">
+          <div className="inline-flex items-center bg-white rounded-md px-2.5 py-1 mb-3 shadow-xs">
+            <img
+              src={settings.logoUrl || DEFAULT_LOGO_URL}
+              alt={`${settings.companyName} Logo`}
+              referrerPolicy="no-referrer"
+              className="h-8 w-auto object-contain"
+            />
+          </div>
           <div className="text-xs font-semibold text-[#F28C28] mb-1">TSPL Portal Access</div>
           <h1 className="font-display text-2xl font-extrabold tracking-tight">
             {mode === 'login'

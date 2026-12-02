@@ -105,7 +105,7 @@ export const AdminSettingsPage: React.FC = () => {
             label="Corporate Logo (PNG/SVG/WebP)"
             kind="image"
             value={form.logoUrl || ''}
-            placeholder="Leave blank to use default TSPL architectural mark"
+            placeholder="Leave blank to use default TSPL logo"
             onChange={(url) => setForm({ ...form, logoUrl: url })}
           />
         </div>

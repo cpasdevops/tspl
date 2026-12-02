@@ -120,23 +120,12 @@ export const SiteHeader: React.FC = () => {
           aria-label={`${settings.companyName} — Home`}
           className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28] rounded"
         >
-          {settings.logoUrl ? (
-            <img
-              src={settings.logoUrl}
-              alt={`${settings.companyName} — Shaping Materials for Tomorrow`}
-              referrerPolicy="no-referrer"
-              className="h-11 sm:h-12 w-auto object-contain py-0.5"
-            />
-          ) : (
-            <>
-              <span className="w-9 h-9 rounded bg-[#0B2A4A] flex items-center justify-center font-display font-extrabold text-white text-sm tracking-tight border-b-2 border-[#F28C28]">
-                TS
-              </span>
-              <span className="font-display text-xl font-extrabold tracking-tight text-[#0B2A4A]">
-                {settings.companyName}
-              </span>
-            </>
-          )}
+          <img
+            src={settings.logoUrl || DEFAULT_LOGO_URL}
+            alt={`${settings.companyName} — Shaping Materials for Tomorrow`}
+            referrerPolicy="no-referrer"
+            className="h-11 sm:h-12 w-auto object-contain py-0.5"
+          />
         </Link>
 
         {/* Desktop Nav Links */}

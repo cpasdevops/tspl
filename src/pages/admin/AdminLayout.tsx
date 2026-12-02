@@ -23,6 +23,8 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useSiteData } from '../../context/SiteDataContext';
+import { DEFAULT_LOGO_URL } from '../../data/seedData';
 import { SeoHead } from '../../components/common/SeoHead';
 
 interface NavGroup {
@@ -74,6 +76,7 @@ const NAV_GROUPS: NavGroup[] = [
 
 export const AdminLayout: React.FC = () => {
   const { user, profile, role, isAdmin, isStaff, loading, logout } = useAuth();
+  const { settings } = useSiteData();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
 
@@ -126,14 +129,19 @@ export const AdminLayout: React.FC = () => {
 
   const sidebarContent = (
     <div className="h-full flex flex-col bg-[#071D35] text-slate-200">
-      <div className="h-16 px-5 flex items-center justify-between border-b border-white/10 shrink-0">
-        <Link to="/admin" className="flex items-center gap-2.5">
-          <span className="w-8 h-8 rounded bg-white/10 flex items-center justify-center font-display font-extrabold text-white text-xs border-b-2 border-[#F28C28]">
-            TS
+      <div className="h-16 px-4 flex items-center justify-between border-b border-white/10 shrink-0">
+        <Link to="/admin" className="flex items-center gap-2.5 min-w-0">
+          <span className="bg-white rounded px-2 py-1 inline-flex items-center shrink-0">
+            <img
+              src={settings.logoUrl || DEFAULT_LOGO_URL}
+              alt={`${settings.companyName} Logo`}
+              referrerPolicy="no-referrer"
+              className="h-7 w-auto object-contain"
+            />
           </span>
-          <div>
-            <div className="font-display text-sm font-bold text-white leading-none">TSPL CMS</div>
-            <div className="text-[11px] text-slate-400 mt-0.5 capitalize">{role} Console</div>
+          <div className="min-w-0">
+            <div className="font-display text-xs font-bold text-white leading-none truncate">CMS</div>
+            <div className="text-[11px] text-slate-400 mt-0.5 capitalize truncate">{role} Console</div>
           </div>
         </Link>
         <button

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { useSiteData } from '../../context/SiteDataContext';
+import { DEFAULT_LOGO_URL } from '../../data/seedData';
 
 export const SiteFooter: React.FC = () => {
   const { settings, categories } = useSiteData();
@@ -13,33 +14,19 @@ export const SiteFooter: React.FC = () => {
         {/* Brand & Addresses */}
         <div className="lg:col-span-4 space-y-5">
           <div className="space-y-2">
-            {settings.logoUrl ? (
-              <Link
-                to="/"
-                aria-label={`${settings.companyName} — Home`}
-                className="inline-flex items-center bg-white rounded-md px-3.5 py-2 shadow-sm"
-              >
-                <img
-                  src={settings.logoUrl}
-                  alt={`${settings.companyName} — Shaping Materials for Tomorrow`}
-                  referrerPolicy="no-referrer"
-                  className="h-11 w-auto object-contain"
-                />
-              </Link>
-            ) : (
-              <div className="flex items-center gap-2.5">
-                <span className="w-9 h-9 rounded bg-white/10 flex items-center justify-center font-display font-extrabold text-white text-sm border-b-2 border-[#F28C28]">
-                  TS
-                </span>
-                <div>
-                  <div className="font-display text-lg font-extrabold text-white leading-none">
-                    {settings.companyName}
-                  </div>
-                  <div className="text-xs text-slate-400 mt-0.5">{settings.legalName}</div>
-                </div>
-              </div>
-            )}
-            {settings.logoUrl && settings.legalName && (
+            <Link
+              to="/"
+              aria-label={`${settings.companyName} — Home`}
+              className="inline-flex items-center bg-white rounded-md px-3.5 py-2 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28]"
+            >
+              <img
+                src={settings.logoUrl || DEFAULT_LOGO_URL}
+                alt={`${settings.companyName} — Shaping Materials for Tomorrow`}
+                referrerPolicy="no-referrer"
+                className="h-11 w-auto object-contain"
+              />
+            </Link>
+            {settings.legalName && (
               <div className="text-xs text-slate-400 font-medium">{settings.legalName}</div>
             )}
           </div>
