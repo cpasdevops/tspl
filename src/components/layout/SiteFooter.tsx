@@ -12,16 +12,36 @@ export const SiteFooter: React.FC = () => {
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
         {/* Brand & Addresses */}
         <div className="lg:col-span-4 space-y-5">
-          <div className="flex items-center gap-2.5">
-            <span className="w-9 h-9 rounded bg-white/10 flex items-center justify-center font-display font-extrabold text-white text-sm border-b-2 border-[#F28C28]">
-              TS
-            </span>
-            <div>
-              <div className="font-display text-lg font-extrabold text-white leading-none">
-                {settings.companyName}
+          <div className="space-y-2">
+            {settings.logoUrl ? (
+              <Link
+                to="/"
+                aria-label={`${settings.companyName} — Home`}
+                className="inline-flex items-center bg-white rounded-md px-3.5 py-2 shadow-sm"
+              >
+                <img
+                  src={settings.logoUrl}
+                  alt={`${settings.companyName} — Shaping Materials for Tomorrow`}
+                  referrerPolicy="no-referrer"
+                  className="h-11 w-auto object-contain"
+                />
+              </Link>
+            ) : (
+              <div className="flex items-center gap-2.5">
+                <span className="w-9 h-9 rounded bg-white/10 flex items-center justify-center font-display font-extrabold text-white text-sm border-b-2 border-[#F28C28]">
+                  TS
+                </span>
+                <div>
+                  <div className="font-display text-lg font-extrabold text-white leading-none">
+                    {settings.companyName}
+                  </div>
+                  <div className="text-xs text-slate-400 mt-0.5">{settings.legalName}</div>
+                </div>
               </div>
-              <div className="text-xs text-slate-400 mt-0.5">{settings.legalName}</div>
-            </div>
+            )}
+            {settings.logoUrl && settings.legalName && (
+              <div className="text-xs text-slate-400 font-medium">{settings.legalName}</div>
+            )}
           </div>
           <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
             {settings.tagline ||

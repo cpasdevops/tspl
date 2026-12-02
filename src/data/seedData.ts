@@ -24,11 +24,13 @@ export const MEDIA = {
   qualityLab: '/src/assets/images/facility_quality_lab_1796129775044.jpg',
 };
 
+export const DEFAULT_LOGO_URL = '/assets/aistudio/logo_9f1c3791.png';
+
 export const SEED_SITE_SETTINGS: SiteSettings = {
   companyName: 'TSPL',
   legalName: 'TechnoSteel Precision Ltd.',
-  tagline: 'Precision Sheet Metal Fabrication, Fire-Rated Doors & ISO Modular Clean Rooms',
-  logoUrl: '',
+  tagline: 'Shaping Materials for Tomorrow — Precision Sheet Metal Fabrication, Fire-Rated Doors & ISO Modular Clean Rooms',
+  logoUrl: DEFAULT_LOGO_URL,
   phone: '+91 20 6742 8800',
   salesEmail: 'sales@tspl-manufacturing.com',
   supportEmail: 'engineering@tspl-manufacturing.com',

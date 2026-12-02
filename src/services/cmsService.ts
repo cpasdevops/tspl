@@ -102,7 +102,12 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   try {
     const snap = await getDoc(doc(db, 'siteSettings', 'main'));
     if (snap.exists()) {
-      return snap.data() as SiteSettings;
+      const data = snap.data() as SiteSettings;
+      return {
+        ...SEED_SITE_SETTINGS,
+        ...data,
+        logoUrl: data.logoUrl || SEED_SITE_SETTINGS.logoUrl,
+      };
     }
     return SEED_SITE_SETTINGS;
   } catch (error) {

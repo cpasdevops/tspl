@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useSiteData } from '../../context/SiteDataContext';
+import { DEFAULT_LOGO_URL } from '../../data/seedData';
 
 const CORPORATE_LINKS = [
   { label: 'About Us', to: '/corporate/about' },
@@ -113,26 +114,29 @@ export const SiteHeader: React.FC = () => {
 
       {/* Main Sticky Navigation Bar */}
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
-        {/* Brand Wordmark */}
+        {/* Brand Logo */}
         <Link
           to="/"
+          aria-label={`${settings.companyName} — Home`}
           className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28] rounded"
         >
           {settings.logoUrl ? (
             <img
               src={settings.logoUrl}
-              alt={settings.companyName}
+              alt={`${settings.companyName} — Shaping Materials for Tomorrow`}
               referrerPolicy="no-referrer"
-              className="h-9 w-auto object-contain"
+              className="h-11 sm:h-12 w-auto object-contain py-0.5"
             />
           ) : (
-            <span className="w-9 h-9 rounded bg-[#0B2A4A] flex items-center justify-center font-display font-extrabold text-white text-sm tracking-tight border-b-2 border-[#F28C28]">
-              TS
-            </span>
+            <>
+              <span className="w-9 h-9 rounded bg-[#0B2A4A] flex items-center justify-center font-display font-extrabold text-white text-sm tracking-tight border-b-2 border-[#F28C28]">
+                TS
+              </span>
+              <span className="font-display text-xl font-extrabold tracking-tight text-[#0B2A4A]">
+                {settings.companyName}
+              </span>
+            </>
           )}
-          <span className="font-display text-xl font-extrabold tracking-tight text-[#0B2A4A]">
-            {settings.companyName}
-          </span>
         </Link>
 
         {/* Desktop Nav Links */}
